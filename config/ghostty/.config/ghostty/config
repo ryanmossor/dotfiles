@@ -11,6 +11,7 @@ font-feature = -liga
 font-feature = -dlig
 
 background-opacity = 0.9
+background-opacity-cells = true
 bell-features = system,audio
 window-decoration = none
 window-new-tab-position = end
