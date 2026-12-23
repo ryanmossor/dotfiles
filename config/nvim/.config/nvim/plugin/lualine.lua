@@ -35,3 +35,14 @@ require("lualine").setup({
 		},
 	},
 })
+
+vim.keymap.set("n", "<leader>%", function()
+	local lualine = require("lualine")
+	local config = lualine.get_config()
+	for _, component in ipairs(config.sections.lualine_c) do
+		if type(component) == "table" and component[1] == "filename" then
+			component.path = component.path == 4 and 3 or 4
+		end
+	end
+	lualine.setup(config)
+end, { desc = "Toggle lualine filename between parent dir and full path" })

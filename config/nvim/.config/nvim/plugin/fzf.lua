@@ -53,7 +53,15 @@ vim.keymap.set("n", "<leader>h", function()
 end, { desc = "FZF help tags" })
 
 vim.keymap.set("n", "<leader>k", function()
-	require("fzf-lua").keymaps()
+	require("fzf-lua").keymaps({
+		show_details = false,
+		winopts = {
+			preview = {
+				layout = "vertical",
+				vertical = "down:20%",
+			},
+		},
+	})
 end, { desc = "FZF keymaps" })
 
 -- vim.keymap.set("n", "<leader>wd", function()

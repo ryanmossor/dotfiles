@@ -24,7 +24,7 @@ vim.keymap.set(
 
 vim.keymap.set(
 	"n",
-	"<leader>s",
+	"<leader><leader>s",
 	[[:%s/\<<C-r><C-w>\>//gI<Left><Left><Left>]],
 	{ desc = "Substitute word under cursor across entire file" }
 )

@@ -184,6 +184,25 @@ vim.diagnostic.config({
 })
 
 vim.keymap.set("n", "<leader>K", vim.diagnostic.open_float, { desc = "Show line diagnostics" })
+vim.keymap.set("n", "<leader>yd", function()
+	local diagnostics = vim.diagnostic.get(0, {
+		lnum = vim.api.nvim_win_get_cursor(0)[1] - 1,
+	})
+
+	if vim.tbl_isempty(diagnostics) then
+		vim.notify("No diagnostics on current line", vim.log.levels.INFO)
+		return
+	end
+
+	local messages = vim.iter(diagnostics)
+		:map(function(d)
+			return string.format("[%s] %s", vim.diagnostic.severity[d.severity], d.message)
+		end)
+		:totable()
+
+	vim.fn.setreg("+", table.concat(messages, "\n\n"))
+	vim.notify("Diagnostics copied to clipboard")
+end, { desc = "Yank line diagnostics" })
 
 vim.api.nvim_create_user_command("LspInfo", "checkhealth vim.lsp", { desc = "Show LSP Info" })
 
